@@ -17,12 +17,14 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+@Builder
 @EqualsAndHashCode
 @ToString
 @AllArgsConstructor
@@ -44,16 +46,17 @@ public class Student {
     @Column(name = "last_name", length = 100)
     private String lastName;
 
-    @Column(name = "document_id", columnDefinition = "VARCHAR(10)", nullable = false, unique = true)
+    @Column(name = "document_id", columnDefinition = "VARCHAR(11)", nullable = false, unique = true)
     private String documentId;
 
     @Column(columnDefinition = "TIMESTAMP")
     private LocalDateTime created;
 
-    @OneToOne(targetEntity = StudentRegistration.class, mappedBy = "student")
+    @OneToOne(targetEntity = StudentRegistration.class, fetch = FetchType.LAZY)
+    @JoinColumn(name="student_registration_id")
     private StudentRegistration studentRegistration;
 
-    @ManyToMany(targetEntity = AcademicCurriculum.class)
+    @ManyToMany(targetEntity = AcademicCurriculum.class, fetch = FetchType.LAZY)
     @JoinTable(
         name="student_academic_curriculum",
         joinColumns = @JoinColumn(name="student_id"),
@@ -62,7 +65,7 @@ public class Student {
     private List<AcademicCurriculum> academicCurriculums;
 
 
-    @OneToMany(mappedBy = "student", fetch = FetchType.LAZY, targetEntity = Record.class)
+    @OneToMany(targetEntity = Record.class, mappedBy = "student", fetch = FetchType.LAZY)
     private List<Record> records;
 
 

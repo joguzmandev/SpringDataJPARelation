@@ -10,12 +10,14 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+@Builder
 @EqualsAndHashCode
 @ToString
 @AllArgsConstructor
@@ -33,7 +35,5 @@ public class StudentRegistration {
 
     private String name;
 
-    @OneToOne(targetEntity = Student.class, fetch = FetchType.EAGER)
-    @JoinColumn(name = "student_id")
-    private Student student;
+   
 }
